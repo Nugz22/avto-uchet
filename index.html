@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет автомобилей — программа для автосервиса и СТО</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent-green: #16a34a;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 1.25rem; color: var(--text-main); text-decoration: none; }
+        .nav-links a { margin-left: 24px; text-decoration: none; color: var(--text-muted); font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero { padding: 64px 0 48px; text-align: center; }
+        .hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 20px; max-width: 850px; margin-inline: auto; }
+        .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 32px; }
+        .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .badges { display: flex; justify-content: center; gap: 24px; margin-top: 32px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.95rem; }
+        .badges span::before { content: "✓ "; color: var(--accent-green); font-weight: bold; }
+
+        /* Sections */
+        section { padding: 56px 0; }
+        h2 { font-size: 1.9rem; text-align: center; margin-bottom: 40px; }
+
+        /* Grid Cards */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .card {
+            background: var(--bg-card);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .card h3 { margin-bottom: 12px; font-size: 1.2rem; }
+        .card p { color: var(--text-muted); font-size: 0.98rem; }
+
+        /* Screenshots */
+        .screen-item { margin-bottom: 48px; background: var(--bg-card); padding: 24px; border-radius: 12px; border: 1px solid var(--border); }
+        .screen-item img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 16px; }
+        .screen-item h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .screen-item p { color: var(--text-muted); }
+
+        /* Pricing */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 820px; margin: 0 auto; }
+        .price-card { background: var(--bg-card); padding: 36px; border-radius: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; }
+        .price-card.featured { border: 2px solid var(--primary); }
+        .price-tag { font-size: 2rem; font-weight: 800; margin: 16px 0; }
+        .price-list { list-style: none; margin: 20px 0 32px; flex-grow: 1; }
+        .price-list li { margin-bottom: 12px; color: var(--text-muted); }
+        .price-list li::before { content: "• "; color: var(--primary); font-weight: bold; }
+
+        /* FAQ */
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; }
+        .faq-item h4 { margin-bottom: 8px; font-size: 1.1rem; }
+        .faq-item p { color: var(--text-muted); font-size: 0.96rem; }
+
+        /* Footer */
+        footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.85rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">Учет автомобилей</a>
+        <div class="nav-links">
+            <a href="#features">Возможности</a>
+            <a href="#screenshots">Скриншоты</a>
+            <a href="#pricing">Лицензия</a>
+            <a href="#faq">Вопросы</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Порядок в автосервисе без сложных CRM и ежемесячных подписок</h1>
+        <p>Настольная программа для автосервисов, шиномонтажей и частных мастеров. Вся база клиентов, история ремонтов, прайс-лист, печать заказ-нарядов и контроль долгов на одном экране.</p>
+        <div class="btn-group">
+            <a href="#download" class="btn btn-primary">Скачать демо-версию</a>
+            <a href="https://t.me/Tm_CarManager" target="_blank" class="btn btn-outline">Купить в Telegram</a>
+        </div>
+        <div class="badges">
+            <span>Работает без интернета</span>
+            <span>Разовая покупка без абонплаты</span>
+            <span>Резервное копирование в ZIP</span>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2>Что умеет программа</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>База авто и клиентов</h3>
+                <p>Удобное дерево машин по маркам, моделям и госномерам. Хранение VIN-кода, года выпуска, телефона владельца и всей истории обращений.</p>
+            </div>
+            <div class="card">
+                <h3>Контроль долгов и оплат</h3>
+                <p>Отдельный список всех неоплаченных визитов всегда перед глазами. Программа фиксирует наличный расчет, общую сумму долга и выручку за день.</p>
+            </div>
+            <div class="card">
+                <h3>Прайс-лист по категориям</h3>
+                <p>Создавайте свой справочник услуг (ТО, электрика, ходовая и др.) и добавляйте работы в заказ-наряд в один клик с выводом на печать.</p>
+            </div>
+            <div class="card">
+                <h3>Отчеты за любой период</h3>
+                <p>Фильтрация по датам (сегодня, месяц, текущий и прошлый год), по маркам и статусам оплаты. Подсчет обслуженных машин и общей суммы работ.</p>
+            </div>
+            <div class="card">
+                <h3>Мгновенный поиск</h3>
+                <p>Находите нужный автомобиль или заказ за секунду по части госномера, VIN-коду, имени клиента или номеру заказ-наряда.</p>
+            </div>
+            <div class="card">
+                <h3>Перенос базы в 1 клик</h3>
+                <p>Встроенное резервное копирование сохраняет всю базу клиентов и прайс-лист в ZIP-архив для быстрого восстановления на новом ПК.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="screenshots" style="background: #f1f5f9;">
+    <div class="container">
+        <h2>Интерфейс программы</h2>
+        
+        <div class="screen-item">
+            <h3>Главное окно — всё под рукой</h3>
+            <p>Слева — дерево автомобилей, по центру — карточка авто и список выполненных работ по визиту, справа — список неоплаченных заказов с общей суммой долга.</p>
+            <img src="main.png" alt="Главное окно программы Учет автомобилей">
+        </div>
+
+        <div class="screen-item">
+            <h3>Финансовые отчеты за период</h3>
+            <p>Быстрый выбор периода (сегодня, месяц, текущий/прошлый год), фильтр по маркам и статусу «Оплачено / Долг» с возможностью распечатать сводку.</p>
+            <img src="report.png" alt="Окно отчета за период">
+        </div>
+
+        <div class="screen-item">
+            <h3>Встроенный редактор прайс-листа</h3>
+            <p>Удобная разбивка услуг по категориям и быстрый поиск по названию работы для мгновенного добавления в заказ.</p>
+            <img src="pricelist.png" alt="Редактирование прайс-листа">
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div class="container">
+        <h2>Варианты использования</h2>
+        <div class="pricing-grid">
+            <div class="price-card" id="download">
+                <h3>Демо-версия</h3>
+                <div class="price-tag">Бесплатно</div>
+                <ul class="price-list">
+                    <li>Доступны все функции программы</li>
+                    <li>Печать заказ-нарядов и отчеты</li>
+                    <li>Ограничение базы: до 10 автомобилей</li>
+                    <li>Без ограничения по времени использования</li>
+                </ul>
+                <a href="ССЫЛКА_НА_СКАЧИВАНИЕ" class="btn btn-outline" style="text-align: center;">Скачать программу</a>
+            </div>
+
+            <div class="price-card featured">
+                <h3>Полная лицензия</h3>
+                                <div class="price-tag">50$</div>
+                <ul class="price-list">
+                    <li>Бессрочный ключ на 1 компьютер</li>
+                    <li>Безлимитное количество автомобилей и заказов</li>
+                    <li>Никакой ежемесячной абонентской платы</li>
+                    <li>Оплата переводом на карту</li>
+                </ul>
+                <a href="https://t.me/Tm_CarManager" target="_blank" class="btn btn-primary" style="text-align: center;">Купить через Telegram</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="faq" style="background: #f1f5f9;">
+    <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h4>Как протестировать программу перед покупкой?</h4>
+                <p>Скачайте бесплатную демо-версию. В ней работают все функции без исключения, единственное ограничение — можно добавить до 10 автомобилей. После покупки ключа все ваши данные сохранятся.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Как перенести базу на другой компьютер?</h4>
+                <p>В меню программы есть резервное копирование: вы сохраняете всю базу в один ZIP-архив на флешку и восстанавливаете ее на новом ПК за пару секунд. При смене компьютера мы поможем перенести активацию ключа.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Нужен ли интернет для работы программы?</h4>
+                <p>Нет, программа работает полностью автономно на вашем компьютере. Вся база клиентов хранится локально только у вас.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Как происходит оплата и получение ключа?</h4>
+                <p>Напишите в Telegram по кнопке выше. Оплатить лицензию можно переводом на банковскую карту или наличными. Сразу после оплаты вы получите лицензионный ключ и помощь с активацией.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Программа «Учет автомобилей». Связь с разработчиком: <a href="https://t.me/Tm_CarManager" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600;">Telegram</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
+
