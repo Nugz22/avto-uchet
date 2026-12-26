@@ -145,6 +145,22 @@
             font-size: 14px;
         }
         footer a { color: var(--primary); text-decoration: none; }
+        .hero {
+    text-align: center;
+    padding: 50px 20px 50px; /* Чуть уменьшили верхний отступ, чтобы блок не растягивался */
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-logo {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 20px; /* Аккуратно скругляет и скрывает белые уголки */
+    margin: 0 auto 22px;
+    display: block;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15); /* Мягкая тень для объёма */
+}
 
         @media (max-width: 768px) {
             .nav-links { display: none; }
@@ -156,11 +172,10 @@
 
 <header>
     <div class="container nav">
-       <a href="#" class="logo">
-    <img src="logo.png" alt="CarManager">
-    <span>CarManager</span>
-</a>
-       <a href="#" class="logo" data-i18n="brand2">Учет автомобилей</a>
+        <a href="#" class="logo">
+            <img src="logo.png" alt="CarManager">
+            <span>CarManager</span>
+        </a>
         <div class="nav-right">
             <nav class="nav-links">
                 <a href="#features" data-i18n="nav_features">Возможности</a>
@@ -168,19 +183,26 @@
                 <a href="#pricing" data-i18n="nav_pricing">Лицензия</a>
                 <a href="#faq" data-i18n="nav_faq">Вопросы</a>
             </nav>
-      <div class="lang-switcher">
-    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
-    <button class="lang-btn" onclick="setLang('ka')">GE</button>
-    <button class="lang-btn" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('hy')">HY</button>
-    <button class="lang-btn" onclick="setLang('az')">AZ</button>
-</div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+                <button class="lang-btn" onclick="setLang('ka')">GE</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" onclick="setLang('hy')">HY</button>
+                <button class="lang-btn" onclick="setLang('az')">AZ</button>
+            </div>
         </div>
     </div>
 </header>
 
+
 <div class="hero">
     <div class="container">
+        <section class="hero">
+    <div class="container">
+        <img src="logo.png" alt="CarManager" class="hero-logo">
+        <h1 data-i18n="hero_title">Порядок в автосервисе без сложных CRM и ежемесячных подписок</h1>
+        <!-- остальной код блока hero без изменений -->
+
         <h1 data-i18n="hero_title">Порядок в автосервисе без сложных CRM и ежемесячных подписок</h1>
         <p data-i18n="hero_sub">Настольная программа для автосервисов, шиномонтажей и частных мастеров. Вся база клиентов, история ремонтов, прайс-лист, печать заказ-нарядов и контроль долгов на одном экране.</p>
         <div class="btn-group">
@@ -318,7 +340,6 @@ const translations = {
     ru: {
         page_title: "Учет автомобилей — программа для автосервиса и СТО",
         brand: "Учет автомобилей",
-        brand2: "CarManager",
         nav_features: "Возможности",
         nav_screenshots: "Скриншоты",
         nav_pricing: "Лицензия",
@@ -380,8 +401,7 @@ const translations = {
     ka: {
         page_title: "ავტომობილების აღრიცხვა — პროგრამა ავტოსერვისისა და პროფილაქტიკისთვის",
         brand: "ავტომობილების აღრიცხვა",
-         brand2: "CarManager",
-        nav_features: "შესაძლებლობები",
+         nav_features: "შესაძლებლობები",
         nav_screenshots: "სკრინშოტები",
         nav_pricing: "ლიცენზია",
         nav_faq: "კითხვები",
@@ -442,7 +462,6 @@ const translations = {
     en: {
         page_title: "Car Accounting — Auto Repair Shop & Service Management Software",
         brand: "Car Accounting",
-         brand2: "CarManager",
         nav_features: "Features",
         nav_screenshots: "Screenshots",
         nav_pricing: "License",
@@ -504,7 +523,6 @@ const translations = {
     hy: {
         page_title: "Ավտոմեքենաների հաշվառում — ծրագիր ավտոսերվիսի և տեխսպասարկման կայանի համար",
         brand: "Ավտոմեքենաների հաշվառում",
-         brand2: "CarManager",
         nav_features: "Հնարավորություններ",
         nav_screenshots: "Սքրինշոթներ",
         nav_pricing: "Լիցենզիա",
@@ -566,7 +584,6 @@ const translations = {
         az: {
         page_title: "Car Accounting — Avtoservis və Təmir Emalatxanalarının İdarəetmə Proqramı",
         brand: "Car Accounting",
-             brand2: "CarManager",
         nav_features: "İmkanlar",
         nav_screenshots: "Ekran görüntüləri",
         nav_pricing: "Lisenziya",
