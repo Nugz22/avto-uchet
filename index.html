@@ -94,7 +94,7 @@
     border-bottom: 1px solid var(--border);
 }
 
-       .hero-logo {
+.hero-logo {
     width: 124px;
     height: 124px;
     object-fit: cover;
@@ -102,6 +102,17 @@
     margin: 0 auto 24px;
     display: block;
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 28px; }
+    .hero-logo {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        margin-bottom: 18px;
+    }
 }
 
         .hero h1 { font-size: 36px; max-width: 800px; margin: 0 auto 20px; line-height: 1.25; }
