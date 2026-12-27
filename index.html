@@ -108,20 +108,21 @@
     display: block;
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
 }
-        .footer {
-  display: flex;
-  flex-wrap: wrap;        /* Разрешает перенос элементов на новую строку */
-  justify-content: center; /* Центрирует всё по горизонтали */
-  align-items: center;     /* Выравнивает по вертикали */
-  gap: 10px;               /* Отступ между текстом и блоком кнопок */
-  text-align: center;
-  padding: 20px 15px;
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
 }
 
 .footer-buttons {
-  display: flex;
-  gap: 8px;                /* Отступ между кнопками Telegram и Facebook */
+    display: flex;
+    justify-content: center;
+    gap: 8px;
 }
+
 
 @media (max-width: 768px) {
     .nav-links { display: none; }
@@ -368,13 +369,16 @@
 
         </div>
 </section>
-<footer class="footer">
-  <span class="footer-text">© 2026 Программа CarManager. Связь с разработчиком:</span>
-  <div class="footer-buttons">
-    <a href="https://t.me/Tm_CarManager" target="_blank" class="btn btn-tg" data-i18n="btn_tg">Telegram</a>
-    <a href="https://www.facebook.com/profile.php?id=61597541318299" target="_blank" class="btn btn-fb" data-i18n="btn_fb">Facebook</a>
-  </div>
+<footer>
+    <div class="container footer-content">
+        <span data-i18n="footer_text">© 2026 Программа CarManager. Связь с разработчиком:</span>
+        <div class="footer-buttons">
+            <a href="https://t.me/Tm_CarManager" target="_blank" class="btn btn-tg">Telegram</a>
+            <a href="https://www.facebook.com/profile.php?id=61597541318299" target="_blank" class="btn btn-fb">Facebook</a>
+        </div>
+    </div>
 </footer>
+
 
 <script>
 const translations = {
