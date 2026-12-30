@@ -243,8 +243,7 @@
         </a>
         <div class="nav-right">
             <nav class="nav-links">
-				<a href="mailto:tmpro.support@gmail.com">tmpro.support@gmail.com</a>
-                <a href="#features" data-i18n="nav_features">Возможности</a>
+			    <a href="#features" data-i18n="nav_features">Возможности</a>
                 <a href="#screenshots" data-i18n="nav_screenshots">Скриншоты</a>
                 <a href="#pricing" data-i18n="nav_pricing">Лицензия</a>
                 <a href="#faq" data-i18n="nav_faq">Вопросы</a>
@@ -450,11 +449,21 @@
         <div class="footer-buttons">
             <a href="https://t.me/Tm_CarManager" target="_blank" class="btn btn-tg">Telegram</a>
             <a href="https://www.facebook.com/profile.php?id=61597541318299" target="_blank" class="btn btn-fb">Facebook</a>
+            <a href="mailto:tmpro.support@gmail.com" class="btn btn-email" onclick="copyEmail(event, this)">tmpro.support@gmail.com</a>
         </div>
     </div>
 </footer>
 
 <script>
+function copyEmail(e, el) {
+    e.preventDefault();
+    navigator.clipboard.writeText("tmpro.support@gmail.com").then(() => {
+        const orig = el.textContent;
+        el.textContent = "✓ Скопировано";
+        setTimeout(() => el.textContent = orig, 2000);
+    });
+}
+	
 const translations = {
     ru: {
         nav_features: "Возможности",
