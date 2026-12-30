@@ -460,12 +460,31 @@
 <script>
 function copyEmail(e, el) {
     e.preventDefault();
-    navigator.clipboard.writeText("tmpro.support@gmail.com").then(() => {
-        const orig = el.textContent;
-        el.textContent = "✓ Скопировано";
-        setTimeout(() => el.textContent = orig, 2000);
+    const email = "tmpro.support@gmail.com";
+
+    // Определяем текущий язык (проверяем типичные способы хранения на лендингах)
+    const lang = (typeof currentLang !== "undefined" ? currentLang : null)
+        || localStorage.getItem("lang")
+        || document.documentElement.lang
+        || "ru";
+
+    const copiedTexts = {
+        ru: "✓ Скопировано",
+        ge: "✓ კოპირებულია",
+        ka: "✓ კოპირებულია",
+        en: "✓ Copied",
+        hy: "✓ Պատճենված է",
+        az: "✓ Kopyalandı"
+    };
+
+    navigator.clipboard.writeText(email).then(() => {
+        el.textContent = copiedTexts[lang] || copiedTexts.ru;
+        setTimeout(() => {
+            el.textContent = email;
+        }, 2000);
     });
 }
+
 	
 const translations = {
     ru: {
@@ -540,7 +559,8 @@ const translations = {
         q4_d: "Напишите в Telegram или Facebook по кнопкам выше. Оплатить лицензию можно переводом на банковскую карту. Сразу после оплаты вы получите лицензионный ключ и помощь с активацией.",
         q5_t: "Какие системные требования у программы?",
         q5_d: "Программа предназначена для компьютеров и ноутбуков на базе Windows 10 или Windows 11 (64-bit). Требуется около 150 МБ свободного места на диске. На macOS, Linux, телефонах и планшетах программа не работает.",
-        footer_text: "© 2026 Программа CarManager. Связь с разработчиком:"
+        footer_text: "© 2026 Программа CarManager. Связь с разработчиком:",
+		copied: "✓ Скопировано"
     },
     ka: {
         nav_features: "შესაძლებლობები",
@@ -614,7 +634,8 @@ const translations = {
         q4_d: "მოგვწერეთ Telegram-ში ან Facebook-ზე ზემოთ მოცემული ღილაკებით. ლიცენზიის გადახდა შესაძლებელია საბანკო ბარათზე გადარიცხვით.",
         q5_t: "რა სისტემური მოთხოვნები აქვს პროგრამას?",
         q5_d: "პროგრამა განკუთვნილია Windows 10 ან Windows 11 (64-bit) კომპიუტერებისა და ლეპტოპებისთვის. საჭიროა დაახლოებით 150 მბ თავისუფალი ადგილი დისკზე.",
-        footer_text: "© 2026 პროგრამა CarManager. კავშირი დეველოპერთან:"
+        footer_text: "© 2026 პროგრამა CarManager. კავშირი დეველოპერთან:",
+		copied: "✓ კოპირებულია"
     },
     en: {
         nav_features: "Features",
@@ -688,7 +709,8 @@ const translations = {
         q4_d: "Message us on Telegram or Facebook using the buttons above. Payment is available via bank card transfer. You will receive your key immediately after payment.",
         q5_t: "What are the system requirements?",
         q5_d: "Designed for Windows 10 or Windows 11 (64-bit) PCs and laptops. Requires about 150 MB of free disk space.",
-        footer_text: "© 2026 CarManager Software. Contact developer:"
+        footer_text: "© 2026 CarManager Software. Contact developer:",
+		copied: "✓ Copied"
     },
     hy: {
         nav_features: "Հնարավորություններ",
@@ -762,7 +784,8 @@ const translations = {
         q4_d: "Գրեք մեզ Telegram-ով կամ Facebook-ով վերևի կոճակներով։ Վճարումը կատարվում է բանկային քարտին փոխանցումով։",
         q5_t: "Ինչպիսի՞ համակարգային պահանջներ ունի ծրագիրը",
         q5_d: "Նախատեսված է Windows 10 կամ Windows 11 (64-bit) համակարգիչների համար։ Պահանջվում է մոտ 150 ՄԲ ազատ տարածք։",
-        footer_text: "© 2026 CarManager ծրագիր. Կապ մշակողի հետ."
+        footer_text: "© 2026 CarManager ծրագիր. Կապ մշակողի հետ.",
+		copied: "✓ Պատճենված է"
     },
     az: {
         nav_features: "İmkanlar",
@@ -836,7 +859,8 @@ const translations = {
         q4_d: "Yuxarıdakı düymələrlə Telegram və ya Facebook-da bizə yazın. Ödəniş bank kartına köçürmə ilə mümkündür.",
         q5_t: "Proqramın sistem tələbləri nələrdir?",
         q5_d: "Windows 10 və ya Windows 11 (64-bit) kompüterləri üçün nəzərdə tutulub. Diskdə təxminən 150 MB boş yer tələb olunur.",
-        footer_text: "© 2026 CarManager proqramı. Tərtibatçı ilə əlaqə:"
+        footer_text: "© 2026 CarManager proqramı. Tərtibatçı ilə əlaqə:",
+		copied: "✓ Kopyalandı"
     }
 };
 
